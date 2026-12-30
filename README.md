@@ -4,18 +4,23 @@ Tài liệu này hướng dẫn chi tiết cách cài đặt công cụ GitHub, 
 
 ---
 
-## 1. Cấu trúc thư mục chuẩn
+## 1. Vì sao nên sử dụng thư viện của HW---Kicad-libary?
 
-```text
-HW---Kicad-libary/
-├── Symbols/            # Chứa file thư viện nguyên lý (.kicad_sym)
-├── Footprints/         # Chứa các thư mục footprint (.pretty)
-├── 3D_Models/          # Chứa mô hình 3D (ưu tiên định dạng .step)
-├── Design_Blocks/      # Các khối mạch mẫu tái sử dụng (.kicad_blocks)
-└── README_GUILDE.md    # Tài liệu hướng dẫn này
-```
+Thư viện được xây dựng để các dự án trong đội sử dụng chung các linh kiện, footprint, khối thiết kế và mô hình 3D đã được kiểm tra. Nhờ đó, thành viên không cần tìm kiếm, tạo lại hoặc cấu hình các thành phần tương tự cho từng dự án, giúp hạn chế sai sót và thống nhất cách thiết kế giữa các sản phẩm.
 
----
+Bạn có thể tái sử dụng các nội dung sau từ thư viện:
+
+- **Symbol:** Sơ đồ nguyên lý và thông tin linh kiện trong file `.kicad_sym`.
+- **Footprint:** Các mẫu chân linh kiện đã được chuẩn hóa trong thư mục `.pretty`.
+- **Design Block:** Các khối mạch thiết kế sẵn có thể chèn lại vào sơ đồ nguyên lý, giúp rút ngắn thời gian thiết kế thay vì vẽ lại toàn bộ khối mạch.
+- **Thông tin BOM:** Các thông tin linh kiện được lưu trong thuộc tính của component, ví dụ mã nhà cung cấp/LCSC, giúp hỗ trợ việc tạo và quản lý BOM cho sản phẩm.
+- **Mô hình 3D:** Các mô hình 3D định dạng `.step` dùng để kiểm tra bố trí, kích thước và tương tác cơ khí của linh kiện trên PCB.
+
+Khi sử dụng **Design Block**, bạn có thể tái sử dụng phần khối thiết kế đã được chuẩn bị sẵn, đồng thời kết hợp với các Symbol, Footprint, thông tin BOM và mô hình 3D tương ứng để hoàn thiện thiết kế nhanh hơn. Việc sử dụng chung thư viện giúp giảm thời gian thiết kế sơ đồ nguyên lý, kiểm tra footprint và chuẩn bị dữ liệu sản xuất.
+
+![hình dự án](\docs\images\1.png)
+
+
 
 ## 2. Hướng dẫn cài đặt GitHub & Tải thư viện
 
